@@ -1,6 +1,7 @@
 asgiref>=3.8.1
 Django==5.2.4
-sqlparse==0.5.3
+sqlparse>=5.0.6
 tzdata==2025.2
+
 
 
