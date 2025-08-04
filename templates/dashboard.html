@@ -1,0 +1,20 @@
+<!-- templates/dashboard.html -->
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="w3-container w3-padding-32">
+  <div class="w3-card-4 w3-white" style="max-width:600px;margin:auto;">
+    <header class="w3-container w3-teal">
+      <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+    </header>
+    <div class="w3-container w3-padding">
+      <p>✅ ¡Hola, <strong>{{ user.username }}</strong>! Estás autenticado.</p>
+      <p>Esta es un área protegida. Solo los usuarios logueados pueden verla.</p>
+      <p>
+        <a href="/" class="w3-button w3-blue">Volver al inicio</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

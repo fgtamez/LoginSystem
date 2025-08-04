@@ -1,0 +1,131 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Sistema de Autenticación{% endblock %}</title>
+
+  <!-- W3.CSS (versión estable, sin espacios en URLs) -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Meta: evitar caché (opcional en desarrollo) -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+</head>
+<body class="w3-light-gray">
+
+  <!-- Navbar -->
+<div class="w3-top">
+  <div class="w3-bar w3-theme-d3 w3-left-align w3-large" style="z-index: 4;">
+    <!-- Inicio -->
+    <a href="{% url 'home' %}" class="w3-bar-item w3-button w3-padding-large w3-hover-theme">
+      <i class="fas fa-home"></i> Inicio
+    </a>
+
+    <!-- ✅ Botón Dashboard: Solo si está autenticado -->
+    {% if user.is_authenticated %}
+      <a href="/dashboard/" class="w3-bar-item w3-button w3-hover-teal w3-left-align" style="padding: 12px;">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+    {% endif %}
+
+    <!-- Menú desplegable de usuario (derecha) -->
+    <div class="w3-right w3-dropdown-hover">
+      {% if user.is_authenticated %}
+        <button class="w3-button w3-padding-large w3-hover-theme">
+          <i class="fas fa-user-circle"></i> {{ user.username|truncatechars:15 }}
+        </button>
+        <div class="w3-dropdown-content w3-bar-block w3-border w3-card-4" style="min-width: 220px;">
+          <form action="{% url 'users:logout' %}" method="post" class="w3-bar-item">
+            {% csrf_token %}
+            <button type="submit" class="w3-button w3-block w3-light-gray w3-border-top w3-hover-red w3-left-align" style="padding: 12px; border: none; background: none; text-align: left;">
+              <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </button>
+          </form>
+        </div>
+      {% else %}
+        <button class="w3-button w3-padding-large w3-hover-theme">
+          <i class="fas fa-user"></i> Mi Cuenta
+        </button>
+        <div class="w3-dropdown-content w3-bar-block w3-border w3-card-4" style="min-width: 220px;">
+          <a href="{% url 'users:login' %}" class="w3-bar-item w3-button w3-hover-blue w3-left-align" style="padding: 12px;">
+            <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+          </a>
+          <a href="{% url 'users:register' %}" class="w3-bar-item w3-button w3-hover-green w3-left-align" style="padding: 12px;">
+            <i class="fas fa-user-plus"></i> Registrarse
+          </a>
+          <a href="{% url 'users:password_reset' %}" class="w3-bar-item w3-button w3-hover-orange w3-left-align" style="padding: 12px;">
+            <i class="fas fa-key"></i> Recuperar contraseña
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+  <!-- Espacio para la navbar fija -->
+  <div class="w3-container w3-padding-32" style="margin-top: 56px;">
+    <!-- Mensajes de Django -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="w3-panel w3-round 
+          {% if message.tags == 'error' %}
+            w3-pale-red w3-border w3-border-red
+          {% elif message.tags == 'success' %}
+            w3-pale-green w3-border w3-border-green
+          {% else %}
+            w3-pale-blue w3-border w3-border-blue
+          {% endif %}">
+          <p>
+            <strong>
+              {% if message.tags == 'error' %}❌
+              {% elif message.tags == 'success' %}✅
+              {% else %}ℹ️
+              {% endif %}
+            </strong>
+            {{ message }}
+          </p>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Contenido principal -->
+    <div class="w3-container">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w3-container w3-theme-d3 w3-padding-16 w3-center">
+    <p>&copy; {% now "Y" %} - Sistema de Autenticación | Desarrollado con Django</p>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button onclick="topFunction()" id="myBtn" class="w3-button w3-theme w3-xlarge w3-circle w3-hover-opacity" style="position:fixed;bottom:30px;right:30px;display:none;z-index:99;">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Script: Scroll to top -->
+  <script>
+    window.onscroll = function() { scrollFunction(); };
+    function scrollFunction() {
+      const btn = document.getElementById("myBtn");
+      if (btn) {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+          btn.style.display = "block";
+        } else {
+          btn.style.display = "none";
+        }
+      }
+    }
+    function topFunction() {
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+    }
+  </script>
+
+</body>
+</html>
